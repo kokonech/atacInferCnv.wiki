@@ -1,11 +1,11 @@
 ***
-The following wiki contains details for the usage of atacInferCnv. The main test datset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
+The wiki contains documenation about the usage of atacInferCnv. The main test datset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
 ## Test input data
 
-To demonstrate how to apply atacInferCnv  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data as well as cells annotation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
+To demonstrate how to apply atacInferCnv  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
 
-It contains the raw input data as well as cells annotation selected for the test. 
+It contains the raw input data as well as cells annotation for the test. 
 
 Also, we share the test results as well as details about R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
 
@@ -13,10 +13,24 @@ Also, we share the test results as well as details about R environment [here](ht
 
 atacInferCnv analysis is based on two main steps: 1) process the input data and adjust for CNV calling and 2) launch inferCnv on this custom generated input.
 
-The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv).
+The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Also, the annotation of cells is required to distinguish tumor vs normal cells, that are also applied as reference control. Typical format of annotation is a tab-delimited table with column names in the first line. 
 
+Path to the target should be provided accordingly. Here's the initial R code to start the analysis on test dataset:
 
-
+```
+# load library
+library(atacInferCnv)
+# provide path to downloaded test dataset
+dataDir="PATH/TO/TEST/DATASET"
+# path to ATAC data
+inDir=paste0(dataDir,"/MB183_ATAC_data")
+# path to annotation
+sAnn=paste0(dataDir,"/MB183_ATAC.CNV_blocks_annotation.txt") 
+# name of the result folder
+sId="MB183_ATAC_sub"
+# name of the normal cell
+ctrlId = "Normal"
+```
 
 The initial step is launhced via command the prepareAtacInferCnvInput():
 

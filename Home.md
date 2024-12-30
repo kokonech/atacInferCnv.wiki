@@ -1,0 +1,72 @@
+***
+The following wiki contains details for the usage of atacInferCnv. The main test datset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
+
+## Test input data
+
+To demonstrate how to apply atacInferCnv  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data as well as cells annotation to extract. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
+
+It contains the raw input data as well as cells annotation selected for the test. 
+
+Also, we share the test results as well as details about R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
+
+## Overview and test run
+
+atacInferCnv analysis is based on two main steps: 1) process the input data and adjust for CNV calling and 2) launch inferCnv on this custom generated input.
+
+The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv).
+
+
+
+
+The initial step is launhced via command the prepareAtacInferCnvInput():
+
+`prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)`
+
+This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annoitation as well as confirugation for InferCnv. Additional output include the RDS object as well as UMAP visualization of the input data based on the annoitation.  Typical output is located here. 
+
+The generated config file contains main required params for CNV calling. 
+```
+default:
+    resName : "MB183_ATAC_clusters_n3"
+    countsFile : "MB183_ATAC_raw_matrix_metacells.txt.gz"
+    annFile : "MB183_ATAC_annotation_metacells.tsv"
+    customRef : "MB183_ATAC_ATAC_cnv_ref.txt"
+    cutOff : 0.25
+    refGroups : "Normal"
+    numClusters : 3
+```
+
+
+
+Finally the following command is used toe call InferCnv:
+`runAtacInferCnv(resPath)`
+
+
+It has specific critical parameters that require adjustment for ATAC-data such as for example. Moreover, it supports all options of the original inferCnv functions. These details could be checked from InferCnv documentation, for example here. 
+
+The full generated result will include plot infercnv.pdf showing 2 file. Visual inspection demonstrates the presence of 2 subclones, with only one block demonstarting MYCN amplifcation on chromosome2. 
+
+
+## Custom settings 
+
+The tool also provides various options to control the analysis with various properties that are described futher.
+
+### Meta-cells usage
+Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific customg option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells, aftewards the output are meta-cells signal expression counts table is used for the CNV calling. The provided annoitation distinguishing the cell types (Tumor/Normal, etc) is used to merge cells into meta-cells within clusters and can be also controlled via corresponding option. 
+
+
+
+## Additional custom plots
+
+In development...
+
+
+
+
+
+
+
+
+
+
+

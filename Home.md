@@ -34,11 +34,14 @@ ctrlId = "Normal"
 
 The initial step is launhced via command the prepareAtacInferCnvInput():
 
-`prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)`
+```
+resPath=paste0("/PATH/TO/FOLDER/FOR/RESULT/",sId,"_result")
+prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)
+```
 
-This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annoitation as well as confirugation for InferCnv. Additional output include the RDS object as well as UMAP visualization of the input data based on the annoitation.  Typical output is located here. 
+This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
 
-The generated config file contains main required params for CNV calling. 
+The generated config file contains main required input and params for CNV calling. 
 ```
 default:
     resName : "MB183_ATAC_clusters_n3"
@@ -50,11 +53,10 @@ default:
     numClusters : 3
 ```
 
-
-
-Finally the following command is used toe call InferCnv:
-`runAtacInferCnv(resPath)`
-
+Finally the following command is used to call InferCnv:
+```
+runAtacInferCnv(resPath)
+```
 
 It has specific critical parameters that require adjustment for ATAC-data such as for example. Moreover, it supports all options of the original inferCnv functions. These details could be checked from InferCnv documentation, for example here. 
 

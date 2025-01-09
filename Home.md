@@ -20,12 +20,12 @@ Path to the target should be provided accordingly. Here's the initial R code to 
 ```
 # load library
 library(atacInferCnv)
-# provide path to downloaded test dataset
-dataDir="PATH/TO/TEST/DATASET"
+# provide path to downloaded test dataset directory, it will be used for results as well
+mainDir="PATH/TO/TEST/DATASET"
 # path to ATAC data
-inDir=paste0(dataDir,"/MB183_ATAC_data")
+inDir=paste0(mainDir,"/MB183_ATAC_data")
 # path to annotation
-sAnn=paste0(dataDir,"/MB183_ATAC.CNV_blocks_annotation.txt") 
+sAnn=paste0(mainDir,"/MB183_ATAC.CNV_blocks_annotation.txt") 
 # name of the result folder
 sId="MB183_ATAC_sub"
 # name of the normal cell
@@ -35,11 +35,11 @@ ctrlId = "Normal"
 The initial step is launhced via command the prepareAtacInferCnvInput():
 
 ```
-resPath=paste0("/PATH/TO/FOLDER/FOR/RESULT/",sId,"_result")
+resPath=paste0(mainDir,"/",sId,"_result")
 prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)
 ```
 
-This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
+This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params are the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
 
 The generated config file contains main required input and params for CNV calling. 
 ```
@@ -58,9 +58,9 @@ Finally the following command is used to call InferCnv:
 runAtacInferCnv(resPath)
 ```
 
-It has specific critical parameters that require adjustment for ATAC-data such as for example. Moreover, it supports all options of the original inferCnv functions. These details could be checked from InferCnv documentation, for example here. 
+It has specific critical parameters that require adjustment for ATAC-data such as for example number of clusters (numClusters). Moreover, it supports all options of the original inferCnv functions. These details could be checked from InferCnv [documentation](https://github.com/broadinstitute/inferCNV/wiki). 
 
-The full generated result will include plot infercnv.pdf showing 2 file. Visual inspection demonstrates the presence of 2 subclones, with only one block demonstarting MYCN amplifcation on chromosome2. 
+The full generated result will include plot infercnv.pdf. Visual inspection demonstrates the presence of 2 subclones, with only one clone having  MYCN amplifcation on chromosome2. 
 
 
 ## Custom settings 
@@ -68,9 +68,14 @@ The full generated result will include plot infercnv.pdf showing 2 file. Visual 
 The tool also provides various options to control the analysis with various properties that are described futher.
 
 ### Meta-cells usage
-Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific customg option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells, aftewards the output are meta-cells signal expression counts table is used for the CNV calling. The provided annoitation distinguishing the cell types (Tumor/Normal, etc) is used to merge cells into meta-cells within clusters and can be also controlled via corresponding option. 
+Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific customg option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells, aftewards the output are meta-cells signal expression counts table is used for the CNV calling. The provided annoitation distinguishing the cell types (Tumor/Normal, etc) is used to merge cells into meta-cells within clusters and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
 
 
+```
+resPath=paste0(mainDir,"/",sId,"_sub_meta_result")
+prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId, metaCells = TRUE)
+runAtacInferCnv(resPath)
+```
 
 ## Additional custom plots
 

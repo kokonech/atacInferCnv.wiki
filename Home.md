@@ -72,10 +72,36 @@ Since the scATAC-seq has quite sparse distribution the CNV calling might have lo
 
 
 ```
-resPath=paste0(mainDir,"/",sId,"_sub_meta_result")
+resPath=paste0(mainDir,"/",sId,"_meta_result")
 prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId, metaCells = TRUE)
 runAtacInferCnv(resPath)
 ```
+### Genomic bins usage
+
+By default atacInferCnv includes all genomic regions for CNV analysis, reflecting strategy of InferCnv to use all genes. However, typical strategy for genome CNV calling is to split it into bins. atacInferCNv also has this option. Below is an example command to assign bin size.   However, for this option also chromosome sizes are required, so this should be provided using corresponding reference. Note that large bin size could have negative impact since some small CNVs e.g. single gene amplification/deletion could be lost.
+
+```
+# for sizes of chromosomes
+require(BSgenome.Hsapiens.UCSC.hg38)
+hg38_seqlengths <- seqlengths(BSgenome.Hsapiens.UCSC.hg38)
+# main code
+resPath=paste0(mainDir,"/",sId,"_bin100K_result")
+prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId, 
+                         binSize = 100000,chromLength = hg38_seqlengths)
+runAtacInferCnv(resPath)
+```
+
+
+### External reference usage
+
+From snATAC profile it could be hard to distinguish non-tumor cells. In this case, external reference is a possible solution. atacInferCnv includes an option to use external Signac object as reference non-tumor cells control. The size of the reference should not overcome amount of tumor cells, therefore if it has larger amount of cells that 30% it is subsampled. We provide example reference data collected from non-tumor cerebellum cells using corresponding reference data described here. Here's the example command how to use external reference:
+
+```
+# assuming ctrlObj is Signac object composed only from normal cells
+resPath=paste0("~/work/atacInferTests/",sId,"_with_control_result")
+prepareAtacInferCnvInput(inDir,sAnn, resPath,targColumn = "cnvBlock",ctrlObj = ctrlObj)
+```
+
 
 ## Additional custom plots
 

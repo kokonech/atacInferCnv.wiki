@@ -39,7 +39,7 @@ resPath=paste0(mainDir,"/",sId,"_result")
 prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)
 ```
 
-This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params are the input data as well as annotation for the  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
+This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params are the input data as well as annotation for the cell types.  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
 
 The generated config file contains main required input and params for CNV calling. 
 ```

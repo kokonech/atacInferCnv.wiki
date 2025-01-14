@@ -1,5 +1,5 @@
 ***
-The wiki contains documenation about the usage of atacInferCnv. The main test datset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
+The wiki contains documenation about the usage of atacInferCnv. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
 ## Test input data
 
@@ -94,7 +94,7 @@ runAtacInferCnv(resPath)
 
 ### External reference usage
 
-From snATAC profile it could be hard to distinguish non-tumor cells. In this case, external reference is a possible solution. atacInferCnv includes an option to use external Signac object as reference non-tumor cells control. The size of the reference should not overcome amount of tumor cells, therefore if it has larger amount of cells that 30% it is subsampled. We provide example reference data collected from non-tumor cerebellum cells using corresponding reference data described here. Here's the example command how to use external reference:
+From snATAC profile it could be hard to distinguish non-tumor cells. In this case, using external reference is a possible alternative solution. atacInferCnv includes an option to use external Signac object as reference non-tumor cells control. The size of the reference should not overcome amount of tumor cells, therefore if it has larger amount of cells then 30% it is subsampled. We provide example reference data collected from non-tumor cerebellum cells using corresponding reference data described here. Below is example command how to use external reference:
 
 ```
 # assuming ctrlObj is Signac object composed only from normal cells

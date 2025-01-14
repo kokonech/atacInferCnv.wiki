@@ -98,8 +98,9 @@ From snATAC profile it could be hard to distinguish non-tumor cells. In this cas
 
 ```
 # assuming ctrlObj is Signac object composed only from normal cells
-resPath=paste0("~/work/atacInferTests/",sId,"_with_control_result")
+resPath=paste0(mainDir,"/",sId,"_with_control_result")
 prepareAtacInferCnvInput(inDir,sAnn, resPath,targColumn = "cnvBlock",ctrlObj = ctrlObj)
+runAtacInferCnv(resPath)
 ```
 
 

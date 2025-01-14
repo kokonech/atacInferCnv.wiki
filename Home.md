@@ -3,11 +3,10 @@ The wiki contains documenation about the usage of atacInferCnv. The main test da
 
 ## Test input data
 
-To demonstrate how to apply atacInferCnv  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data. All the materials for test run are available [here](https://drive.google.com/drive/folders/1PIyJWCLYVd9D0dsB8EVTpbdiGiJrmjAJ?usp=drive_link)
+To demonstrate how to apply atacInferCnv  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data. All the materials for test run are available [in this folder](https://drive.google.com/drive/folders/1okTZxc4yeuv1U2BsSEEccn1tng-sLqu7?usp=drive_link). In particular, it contains the raw input data as well as cells annotation for the test. 
 
-It contains the raw input data as well as cells annotation for the test. 
 
-Also, we share the test results as well as details about R environment [here](https://drive.google.com/drive/folders/1o0ki46gV56BhKsaXLShu_6eAkwoBsYVa?usp=drive_link). This might be useful resource to check R packages versions and expected results.
+Also, we share the test results as well as details about R environment [in the same folder](https://drive.google.com/drive/folders/1okTZxc4yeuv1U2BsSEEccn1tng-sLqu7?usp=drive_link). This might be useful resource to check R packages versions and expected results.
 
 ## Overview and test run
 

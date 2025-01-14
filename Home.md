@@ -42,14 +42,14 @@ This command performs  initial processing for the data to based on custom Signac
 
 The generated config file contains main required input and params for CNV calling. 
 ```
-default:
-    resName : "MB183_ATAC_clusters_n3"
-    countsFile : "MB183_ATAC_raw_matrix_metacells.txt.gz"
-    annFile : "MB183_ATAC_annotation_metacells.tsv"
-    customRef : "MB183_ATAC_ATAC_cnv_ref.txt"
-    cutOff : 0.25
-    refGroups : "Normal"
-    numClusters : 3
+  default:
+    resName: 'sample_infercnv'
+    countsFile: 'sample_raw_counts.txt.gz'
+    annFile: 'sample_cnv_ann.txt'
+    customRef: 'sample_cnv_ref.txt'
+    refGroups: 'Normal'
+    cutOff: 0.1
+    numClusters: 3
 ```
 
 Finally the following command is used to call InferCnv:

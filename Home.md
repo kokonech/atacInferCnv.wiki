@@ -66,6 +66,22 @@ The full generated result will include plot infercnv.pdf. Visual inspection demo
 
 The tool also provides various options to control the analysis with various properties that are described futher.
 
+### Options to control input and output
+
+If general scATAC anlaysis was already done by Signac, then input object can be re-used without performing analysis once again. This could be especially useful for merged cases. atacInferCnv has corresponding argmuent . Below is example to use the RDS file from previously generated result:
+
+```
+inObj = paste0(mainDir,"/",sId,"_result/sample_RDS")
+resPath=paste0(mainDir,"/",sId,"_with_ext_obj_result")
+prepareAtacInferCnvInput(resDir =resPath, inObj = resObj, targColumn = "cnvBlock",ctrlGrp = ctrlId)
+```
+As note above various custom options can be used for InferCnv, but some are formatted. For example, numClusters = 1 deactivates clustering, below is example with such option. 
+
+```
+runAtacInferCnv(resPath,numClusters = 1)
+```
+
+
 ### Meta-cells usage
 Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific customg option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells, aftewards the output are meta-cells signal expression counts table is used for the CNV calling. The provided annoitation distinguishing the cell types (Tumor/Normal, etc) is used to merge cells into meta-cells within clusters and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
 

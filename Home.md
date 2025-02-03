@@ -49,7 +49,7 @@ The generated config file contains main required input and params for CNV callin
     customRef: 'sample_cnv_ref.txt'
     refGroups: 'Normal'
     cutOff: 0.1
-    numClusters: 3
+    numClusters: 1
 ```
 
 Finally the following command is used to call InferCnv:
@@ -75,10 +75,10 @@ inObj = paste0(mainDir,"/",sId,"_result/sample_RDS")
 resPath=paste0(mainDir,"/",sId,"_with_ext_obj_result")
 prepareAtacInferCnvInput(resDir =resPath, inObj = resObj, targColumn = "cnvBlock",ctrlGrp = ctrlId)
 ```
-As note above various custom options can be used for InferCnv, but some are formatted. For example, numClusters = 1 deactivates clustering, below is example with such option. 
+As note above various custom options can be used for InferCnv, but some are formatted. For example, default numClusters = 1 deactivates clustering, below is example with such option change to n=3 in order to activate the clustering. Another parameter is to control type of clustering via the switching the analysis mode, it's original InferCNV parameter.  
 
 ```
-runAtacInferCnv(resPath,numClusters = 1)
+runAtacInferCnv(resPath,numClusters = 3, analysis_mode="samples")
 ```
 
 
@@ -121,7 +121,13 @@ runAtacInferCnv(resPath)
 
 ## Additional custom plots
 
-In development...
+atacInferCnv can generate pseudo-bulk CNV images from the assigned in annotation (if numClusters = 1 assigned in runAtacInferCnv()) or identified subclones (if numClusters > 1 in the same function). For this purpose use the corresponding function after performing the analysis. 
+```
+plotCnvBlocks(resPath)
+```
+In result the file subclone_CNV_plot.pdf will be created within InferCNV result folder. It contains the following figures to demonstrate the signals with full combined profile as well as assigned / identified subclones. Examples for subclones with and without MYCN amplification  are shown below.
+
+
 
 
 

@@ -1,5 +1,5 @@
 ***
-The wiki contains documenation about the usage of atacInferCnv. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.biorxiv.org/content/10.1101/2024.02.09.579690v1.full). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
+The wiki contains documenation about the usage of atacInferCnv. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.nature.com/articles/s41586-025-08973-5). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
 ## Test input data
 
@@ -10,9 +10,9 @@ Also, we share the test results as well as details about R environment [in the s
 
 ## Overview and test run
 
-atacInferCnv analysis is based on two main steps: 1) process the input data and adjust for CNV calling and 2) launch inferCnv on this custom generated input.
+atacInferCnv analysis is based on two main steps: 1) process the input data, adjust it for CNV calling and 2) launch inferCnv on this custom generated input.
 
-The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Also, the annotation of cells is required to distinguish tumor vs normal cells, that are also applied as reference control. Typical format of annotation is a tab-delimited table with column names in the first line. 
+The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Separate single cell ATAC data is supported as well.  Also, the annotation of cells is required to distinguish tumor vs normal cells, that are applied as reference control. Typical format of annotation is a tab-delimited table with column names in the first line. 
 
 Path to the target should be provided accordingly. Here's the initial R code to start the analysis on test dataset:
 
@@ -38,7 +38,7 @@ resPath=paste0(mainDir,"/",sId,"_result")
 prepareAtacInferCnvInput(inDir,sAnn,resPath,targColumn = "cnvBlock",ctrlGrp = ctrlId)
 ```
 
-This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required params are the input data as well as annotation for the cell types.  It has also a set of custom options described futher. The results are saved in a specific format. Main required output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
+This command performs  initial processing for the data to based on custom Signac pipeline and prepares the input for InferCnv. The required parameters are the input data as well as annotation for the cell types.  It has also a set of custom options described futher. The results are saved in a specific format. Main generated output is the full signal matrix per cell and  peaks genomic regions annotation as well as confirugation for InferCnv. Additional output includes Signac/Seurat RDS object and UMAP visualization of the input data based on the annotation.  Typical output example is located here. 
 
 The generated config file contains main required input and params for CNV calling. 
 ```

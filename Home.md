@@ -19,7 +19,7 @@ AAACCGAAGGACAATG-1      cl0
 AAACCGGCATGAATCT-1      cl0
 AAACGTACAACAACAA-1      cl1
 AAAGGCTCACTCAACA-1      cl1
-AAAGGTTAGCATGACT-1      cl1
+AAAGGTTAGCATGACT-1      Normal
 ```
 
 Path to the target input should be provided accordingly. Here's the initial R code to start the analysis on test dataset:

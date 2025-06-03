@@ -134,7 +134,7 @@ atacInferCnv can generate pseudo-bulk CNV images from the assigned in annotation
 ```
 plotCnvBlocks(resPath)
 ```
-In result the file subclone_CNV_plot.pdf will be created within InferCNV result folder. It contains the following figures to demonstrate the signals with full combined profile as well as assigned / identified subclones. Examples for subclones without (C2) and with (C1) MYCN amplification  are shown below.
+In result the file subclone_CNV_plot.pdf will be created within InferCNV result folder. It contains the following figures to demonstrate the signals with full combined profile as well as assigned / identified subclones. Examples for subclones without (C1) and with (C1) MYCN amplification  in chr2 are shown below.
 
 ![CNV subclone without MYCN amp](https://www.dropbox.com/scl/fi/fb9ncyk75wq0a1rk2q9m9/subclone_CNV_plot-2.png?rlkey=koq55ywb6s92ecv9un93s2ms1&st=7bchxddc&raw=1)
 

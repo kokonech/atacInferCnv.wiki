@@ -67,7 +67,7 @@ runAtacInferCnv(resPath)
 
 It has specific critical parameters that require adjustment for ATAC-data such as for example number of clusters (numClusters). Moreover, it supports all options of the original inferCnv functions. These details could be checked from InferCnv [documentation](https://github.com/broadinstitute/inferCNV/wiki). 
 
-The full generated result will include plot [infercnv.pdf](https://drive.google.com/file/d/1JzAMbMA3JrJ_YXvaEnbSolaQhCacsmVD/view?usp=drive_link). Visual inspection demonstrates the presence of 2 subclones, with only one clone having  MYCN amplifcation on chromosome2. 
+The full generated result will include main plot [infercnv.pdf](https://drive.google.com/file/d/1JzAMbMA3JrJ_YXvaEnbSolaQhCacsmVD/view?usp=drive_link). Visual inspection demonstrates the presence of 2 subclones, with only one clone having  MYCN amplifcation on chromosome2. 
 
 
 ## Custom settings 
@@ -91,7 +91,7 @@ runAtacInferCnv(resPath,numClusters = 3, analysis_mode="samples")
 
 
 ### Meta-cells usage
-Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific customg option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells and afterwards the meta-cells signal expression counts table will be used for the CNV calling. The provided annotation distinguishing the cell types (Tumor/Normal, etc) is main source used to merge cells into meta-cells within provided cell types and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
+Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific custom option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells and afterwards the meta-cells signal expression counts table will be used for the CNV calling. The provided annotation distinguishing the cell types (Tumor/Normal, etc) is main source used to merge cells into meta-cells within provided cell types and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
 
 
 ```

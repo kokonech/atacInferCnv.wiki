@@ -12,7 +12,8 @@ Also, we share the test results as well as details about R environment [in the s
 
 atacInferCNV analysis is based on two main steps: 1) process the input data, adjust it for CNV calling and 2) launch inferCNV on this custom generated input.
 
-The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Separate single cell ATAC data is supported as well.  Also, the annotation of cells is required to distinguish tumor vs normal cells, that are applied as reference control. Typical format of annotation is a tab-delimited table with row names (cell IDs) and only with column names in the first line. Here's example:
+The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Separate single cell ATAC data is supported as well (output from CellRanger-atac pipeline). 
+Also, the annotation of cells is required to distinguish tumor vs normal cells, that are applied as reference control. Typical format of annotation is a tab-delimited table with row names (cell IDs) and only with column names in the first line. Here's example:
 ```
 cnvBlock
 AAACCGAAGGACAATG-1      cl0
@@ -83,7 +84,7 @@ inObj = paste0(mainDir,"/",sId,"_result/sample_RDS")
 resPath=paste0(mainDir,"/",sId,"_with_ext_obj_result")
 prepareAtacInferCnvInput(resDir =resPath, inObj = resObj, targColumn = "cnvBlock",ctrlGrp = ctrlId)
 ```
-As noted above various custom options can be used for InferCnv, but some are formatted. For example, default numClusters = 1 deactivates clustering, below is example with such option change to n=3 in order to activate the clustering. Another parameter is to control type of clustering via the switching the analysis mode, it's original InferCNV parameter.  
+As noted above various custom options can be used for InferCNV but some are formatted. For example, default numClusters = 1 deactivates clustering, below is example with such option change to n=3 in order to activate the clustering. Another parameter is to control type of clustering via the switching the analysis mode, it's original InferCNV parameter.  
 
 ```
 runAtacInferCnv(resPath,numClusters = 3, analysis_mode="samples")
@@ -91,7 +92,7 @@ runAtacInferCnv(resPath,numClusters = 3, analysis_mode="samples")
 
 
 ### Meta-cells usage
-Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific custom option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells and afterwards the meta-cells signal expression counts table will be used for the CNV calling. The provided annotation distinguishing the cell types (Tumor/Normal, etc) is main source used to merge cells into meta-cells within provided cell types and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
+Since the scATAC-seq has quite sparse distribution the CNV calling might have low specificity. This issue could be solved by merging the cells  into meta-cells to improve the quality. atacInferCnv has a specific custom option to perform this. In particular it merges the cells into blocks of n=5 cells as meta-cells. N=5 is default size of a meta-cell selected based on our previous experience, but it can be customized.  Afterwards the meta-cells signal expression counts table will be used for the CNV calling. The provided annotation distinguishing the cell types (Tumor/Normal, etc) is main source used to merge cells into meta-cells within provided cell types and can be also controlled via corresponding option. Below is example how to  prepare input with this option active:
 
 
 ```
@@ -101,7 +102,7 @@ runAtacInferCnv(resPath)
 ```
 ### Genomic bins usage
 
-By default atacInferCnv includes all genomic regions for CNV analysis, reflecting strategy of InferCnv to use all genes. However, typical strategy for genome CNV calling is to split it into bins. atacInferCnv also has this option. Below is an example command to assign bin size.   However, for this option also chromosome sizes are required, so this should be provided using corresponding reference. Note that large bin size could have negative impact since some small CNVs e.g. single gene amplification/deletion could be lost.
+By default atacInferCnv includes all genomic regions for CNV analysis, reflecting strategy of InferCnv to use all genes. However, typical strategy for genome CNV calling is to split it into bins. atacInferCnv also has this option. Below is an example command to assign bin size. Recommend standard sizes are 100 or 500 Kbp. However, for this option also chromosome sizes are required, so this should be provided using corresponding reference. Note that large bin size could have negative impact since some small CNVs e.g. single gene amplification/deletion could be lost.
 
 ```
 # for sizes of chromosomes

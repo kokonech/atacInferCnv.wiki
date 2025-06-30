@@ -26,7 +26,7 @@ Path to the target input should be provided accordingly. Here's the initial R co
 
 ```
 # load library
-library(atacInferCNV)
+library(atacInferCnv)
 # provide path to downloaded test dataset directory, it will be used for results as well
 mainDir="PATH/TO/TEST/DATASET"
 # path to ATAC data

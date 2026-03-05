@@ -1,6 +1,9 @@
 ***
 The wiki contains documenation about the usage of atacInferCNV. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.nature.com/articles/s41586-025-08973-5). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
+Note 03.2026: the manuscript was submitted to Bioconductor and [currently under review](https://github.com/Bioconductor/Contributions/issues/4114).
+
+
 ## Test input data
 
 To demonstrate how to apply atacInferCNV  on 10X single nuclei multi-omics data we prepared example test data set from a medulloblastoma Group 3/4 MYCN tumor case snMultiomics-seq data. All the materials for test run are available [in this folder](https://drive.google.com/drive/folders/1okTZxc4yeuv1U2BsSEEccn1tng-sLqu7?usp=drive_link). In particular, it contains the raw input data as well as cells annotation for the test. 

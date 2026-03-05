@@ -1,7 +1,7 @@
 ***
 The wiki contains documenation about the usage of atacInferCNV. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.nature.com/articles/s41586-025-08973-5). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
-Note 03.2026: the manuscript was submitted to Bioconductor and [currently under review](https://github.com/Bioconductor/Contributions/issues/4114).
+Note 02.2026: the manuscript was submitted to Bioconductor and [currently under review](https://github.com/Bioconductor/Contributions/issues/4114).
 
 
 ## Test input data

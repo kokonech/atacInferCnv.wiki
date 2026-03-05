@@ -1,7 +1,7 @@
 ***
 The wiki contains documenation about the usage of atacInferCNV. The main test dataset based on medulloblastoma Group 3/4 MYCN tumor from the following [manuscript](https://www.nature.com/articles/s41586-025-08973-5). In case of any questions/problems/comments, please create a github issue or contact the repo owners directly. 
 
-Note 02.2026: the manuscript was submitted to Bioconductor and [currently under review](https://github.com/Bioconductor/Contributions/issues/4114).
+Note 02.2026: the package was submitted to Bioconductor and [currently under review](https://github.com/Bioconductor/Contributions/issues/4114).
 
 
 ## Test input data
@@ -15,7 +15,7 @@ Also, we share the test results as well as details about R environment [in the s
 
 atacInferCNV analysis is based on two main steps: 1) process the input data, adjust it for CNV calling and 2) launch inferCNV on this custom generated input.
 
-The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Separate single cell ATAC data is supported as well (output from CellRanger-atac pipeline). 
+The default input data for the package is the the standard output of the 10X CellRanger-multi pipeline: full signal matrix in HDF5 format (filtered_feature_bc_matrix.h5) and the ATAC fragments coordinates (atac_fragments.tsv). Separate single cell ATAC data is supported as well (output from CellRanger-atac pipeline). Moreover, it could be a simple tab-delimited text file with matrix where the rows are peak regions and columns are cell IDs.   
 Also, the annotation of cells is required to distinguish tumor vs normal cells, that are applied as reference control. Typical format of annotation is a tab-delimited table with row names (cell IDs) and only with column names in the first line. Here's example:
 ```
 cnvBlock

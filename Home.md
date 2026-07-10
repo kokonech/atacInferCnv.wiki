@@ -121,7 +121,7 @@ runAtacInferCnv(resPath)
 
 ### External reference usage
 
-From snATAC profile it could be hard to distinguish non-tumor cells. In this case, using external reference is a possible alternative solution. atacInferCnv includes an option to use external Signac object as reference non-tumor cells control. The size of the reference should not overcome amount of tumor cells, therefore if it has larger amount of cells then 30% it is subsampled. We provide example [reference data](https://drive.google.com/drive/folders/1QlvwRQhCfWh7NcrzGD8TIDpC_7x4Tddg?usp=sharing) collected from corresponding cerebellum non-tumor cells from medulloblastoma cases described in our [manuscript](https://www.nature.com/articles/s41586-025-08973-5). Below is example command how to use external reference:
+From snATAC profile it could be hard to distinguish non-tumor cells. In this case, using external reference is a possible alternative solution. atacInferCnv includes an option to use external Signac object as reference non-tumor cells control. The size of the reference should not overcome amount of tumor cells, therefore if it has larger amount of cells then 30% it is subsampled. We provide prepared [reference data](https://drive.google.com/drive/folders/1QlvwRQhCfWh7NcrzGD8TIDpC_7x4Tddg?usp=sharing) collected from corresponding cerebellum non-tumor cells from medulloblastoma cases described in our [manuscript](https://www.nature.com/articles/s41586-025-08973-5) as well as simply normal [hindbrain](https://www.biorxiv.org/content/10.64898/2026.02.08.704646v1). Below is example command how to use external reference:
 
 ```
 # assuming ctrlObj is Signac object composed only from normal cells
